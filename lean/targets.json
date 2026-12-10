@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061513-F5DD-beluhov-2026-primitive-odd-rank-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m$ be a nonnegative integer and let $(n_1,n_2,n_3)$ be a triple of positive integers with $\\gcd(n_1,n_2,n_3)=1$ and $n=n_1+n_2+n_3=2m+3$. Let $s$ be a sequence of nonzero complex numbers indexed by a finite or infinite integer interval $I$ containing $\\{0,\\ldots,n-1\\}$. Suppose there are fixed complex coefficients $a_1,a_2,a_3$ such that, whenever $i,i+n\\in I$,\n$$\ns_i s_{i+n}\n= a_1s_{i+n_1}s_{i+n_2+n_3}\n+ a_2s_{i+n_2}s_{i+n_3+n_1}\n+ a_3s_{i+n_3}s_{i+n_1+n_2}.\n$$\n\nWrite $M=s\\times s$, so $M_{i,j}=s_i s_j$. To form a $k\\times k$ half-diamond submatrix, choose diagonal offsets $d_1,\\ldots,d_k$ and anti-diagonal offsets $e_1,\\ldots,e_k$. The offsets are integers distinct within each list. The two lists have a common parity, and in at least one list all offsets are congruent modulo $4$. Require each intersection\n$$\n(x_{uv},y_{uv})=\\left(\\frac{d_u+e_v}{2},\\frac{e_v-d_u}{2}\\right)\n$$\nto belong to $I\\times I$. The associated half-diamond minor is $\\det\\bigl((M_{x_{uv},y_{uv}})_{1\\le u,v\\le k}\\bigr)$. The half-diamond rank is the smallest nonnegative integer $r$ for which all half-diamond minors of size $(r+1)\\times(r+1)$ vanish.\n\nIs the half-diamond rank of $s\\times s$ at most $2^m$? Equivalently, must every half-diamond minor of size $(2^m+1)\\times(2^m+1)$ vanish?",
+          "title": "Beluhov’s Conjecture 2 on the half-diamond rank of primitive odd-order Gale–Robinson sequences",
+          "value": "This extends the half-diamond rank bounds for low-order Somos sequences to ask for a bound depending only on the order of a primitive odd-order Gale–Robinson recurrence."
+        },
+        "zh": {
+          "statement": "设 $m$ 为非负整数，$(n_1,n_2,n_3)$ 为正整数三元组，满足 $\\gcd(n_1,n_2,n_3)=1$，且 $n=n_1+n_2+n_3=2m+3$。设 $s$ 是取值为非零复数的序列，指标集为包含 $\\{0,\\ldots,n-1\\}$ 的有限或无限整数区间 $I$。假设存在固定的复系数 $a_1,a_2,a_3$，使得每当 $i,i+n\\in I$ 时，\n$$\ns_i s_{i+n}\n= a_1s_{i+n_1}s_{i+n_2+n_3}\n+ a_2s_{i+n_2}s_{i+n_3+n_1}\n+ a_3s_{i+n_3}s_{i+n_1+n_2}.\n$$\n\n记 $M=s\\times s$，即 $M_{i,j}=s_i s_j$。要取一个 $k\\times k$ 的半菱形子矩阵，选取对角线偏移量 $d_1,\\ldots,d_k$ 和反对角线偏移量 $e_1,\\ldots,e_k$。偏移量均为整数，每组内部两两不同。两组偏移量全都具有相同的奇偶性，且至少一组内的偏移量模 $4$ 全部同余。要求每个交点\n$$\n(x_{uv},y_{uv})=\\left(\\frac{d_u+e_v}{2},\\frac{e_v-d_u}{2}\\right)\n$$\n都属于 $I\\times I$。相应的半菱形子式为 $\\det\\bigl((M_{x_{uv},y_{uv}})_{1\\le u,v\\le k}\\bigr)$。半菱形秩是使所有 $(r+1)\\times(r+1)$ 半菱形子式都为零的最小非负整数 $r$。\n\n$s\\times s$ 的半菱形秩是否至多为 $2^m$？等价地，是否每个 $(2^m+1)\\times(2^m+1)$ 半菱形子式都为零？",
+          "title": "Beluhov 关于本原奇阶 Gale–Robinson 序列半菱形秩的猜想 2",
+          "value": "该猜想推广了低阶 Somos 序列的半菱形秩上界，询问本原奇阶 Gale–Robinson 递推能否给出仅依赖阶数的秩上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nikolai Beluhov"
+        ],
+        "locator": "arXiv:2602.24239v2, §1, Conjecture 2, printed and PDF p. 4.",
+        "path": "README.md",
+        "prior_credit": "Beluhov establishes the cases $n=3,5,7$ by Theorems 8, 11 and 3, respectively, taking the sequences equal in Theorem 8. Beluhov reports finite-field experiments supporting the bound for every proper type of odd order $9\\le n\\le25$.",
+        "revision": "848c45b942191179c1306a835557909b3033d32a",
+        "sha256": "cbf5bbf16271abec32e4dce54cd6b0abfb70fc097891fa128513e0d73e963157"
+      },
+      "state": "preparing",
+      "target_digest": "2c34942b2d67752054bb151e72277be66c993b267d7eec1de9bec482c4f4e6bb"
+    }
+  }
 }
