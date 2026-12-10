@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m equal to zero the triple (1,1,1) is allowed. Repeated entries and pairwise shared divisors are allowed when the aggregate gcd is one.",
+      "clause": "primitive-odd-type",
+      "conclusion": "These conditions select the sequences to which the half-diamond bound applies. The bound varies with m.",
+      "definitions": "Primitiveness means gcd of the whole triple is one, expressed by the associative nested Nat.gcd.",
+      "dependencies": "The definition uses natural numbers and gcd. Section 10 distinguishes primitive types from proper types.",
+      "hypotheses": "Each of the three entries is strictly positive, and their sum is exactly two times m plus three.",
+      "nonvacuity": "For every m the positive type (1,1,2m+1) meets the order and aggregate gcd conditions.",
+      "quantifiers": "Every natural m and every ordered triple of natural type entries are universally quantified before the implications.",
+      "scope_and_credit": "Beluhov states the primitive odd-order hypothesis in Conjecture 2 on page 4 and defines primitive types on page 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite intervals with exactly the seed, one-sided infinite intervals and the whole integer line are all allowed.",
+      "clause": "index-domain-and-nonzero",
+      "conclusion": "The valid recurrence and determinant formulas only use terms on I. Every sequence defined on I has an extension to all integers for this representation.",
+      "definitions": "IsIndexInterval requires order convexity and contains every integer from zero through n minus one, inclusive. The whole-integer function represents an extension of the sequence on I.",
+      "dependencies": "The nonzero implication is at Target line 36. Convexity and positive type entries put every recurrence term between the window endpoints.",
+      "hypotheses": "Section 2 permits finite and infinite intervals and makes inclusion of the seed a convention. Conjecture 2 requires that every term in the interval be nonzero.",
+      "nonvacuity": "The constant sequence with value one on the entire integer line gives a nonzero sequence on an allowed interval.",
+      "quantifiers": "The main proposition quantifies over every integer set I and every complex-valued function on the integers. The nonzero condition ranges over indices in I.",
+      "scope_and_credit": "Beluhov specifies complex Somos sequences in Section 1 and the index domain and seed convention in Section 2 on pages 4 and 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coefficients may be zero as in the Section 10 reduction. All zero coefficients can satisfy the recurrence only if no window exists under the nonzero hypothesis.",
+      "clause": "gale-robinson-recurrence",
+      "conclusion": "The equality fixes the same three-term recurrence throughout the interval before the half-diamond condition is imposed.",
+      "definitions": "The recurrence has pairs at offsets n₁ and n₂+n₃, n₂ and n₃+n₁, and n₃ and n₁+n₂ with coefficients a₁, a₂ and a₃ respectively.",
+      "dependencies": "The type entries are natural and positive. Their sum and each partial sum are cast to integer offsets when evaluating the sequence.",
+      "hypotheses": "The window starts at i and ends at i+n within I. Convexity implies inclusion of the full window, as in Section 2.",
+      "nonvacuity": "On the full integer line, the constant sequence one satisfies every valid window with coefficients (1,0,0).",
+      "quantifiers": "The three complex coefficients are fixed for the sequence. Every integer starting index with both endpoints in I is subject to the identity.",
+      "scope_and_credit": "This is the Gale–Robinson definition in Beluhov Section 10, pages 23 and 24, with the valid-window convention in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative offsets use the usual congruences modulo two and four. With common parity, the divisions by two are exact for positive and negative numerators.",
+      "clause": "half-diamond-offsets",
+      "conclusion": "Every square half-diamond configuration permitted by Section 2 is included, with freedom to order both offset lists.",
+      "definitions": "The paper uses d=x−y and e=x+y. Solving gives x=(d+e)/2 and y=(e−d)/2 as in Target.",
+      "dependencies": "Injectivity and the residue constraints are inherited by sublists. Fin size provides the two finite index sets of the square matrix.",
+      "hypotheses": "Both lists are injective and all offsets have a common parity. At least one full list has a common residue modulo four, and every intersection lies in I × I.",
+      "nonvacuity": "On the whole integer line there are valid lists of any positive size, for example d(u)=4u and e(v)=2v.",
+      "quantifiers": "All ordered choices of size-many diagonal and anti-diagonal offsets are tested. The parity and the intersection constraints range over all pairs of corresponding indices.",
+      "scope_and_credit": "Section 2 on page 6 requires either offset list to have the stronger congruence. Its separate definition of contiguity adds no restriction here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reordering offsets only permutes rows or columns, preserving whether the determinant vanishes. The required size is at least two.",
+      "clause": "product-matrix-and-minor",
+      "conclusion": "Each determinant is taken on the matrix whose rows and columns index offset lists. The assertion is its equality to complex zero.",
+      "definitions": "The ambient product matrix has entry s(i)s(j). Matrix.of evaluates the product at the intersection of the selected diagonal and anti-diagonal.",
+      "dependencies": "The determinant is the complex determinant from Mathlib, and the intersection and parity obligations immediately precede it in the definition.",
+      "hypotheses": "Both intersection coordinates must belong to I for each entry. The row and column indices both run over the same finite size.",
+      "nonvacuity": "With the constant sequence one and any permitted offset lists, the entries of the resulting finite matrix are all defined and equal to one.",
+      "quantifiers": "The determinant condition applies to every admissible choice of both offset lists and uses every pair of finite indices in the chosen submatrix.",
+      "scope_and_credit": "The notation s × t is defined on page 2, and the half-diamond minor specializes the definition of diamond minor on page 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row and column deletion preserves admissibility. A finite interval with no minors of the required size satisfies the universal condition, and an infinite rank cannot satisfy it.",
+      "clause": "rank-bound",
+      "conclusion": "If the rank is at most two to the m, expanding larger determinants along rows gives vanishing at the required size. Conversely, vanishing at that size supplies a witness for the least-r definition.",
+      "definitions": "For a finite rank r the paper defines it by the least r for which all size-(r+1) minors in this class vanish.",
+      "dependencies": "The rank-to-minor equivalence uses closure under row and column deletion and determinant expansion. The frozen Lean target directly states the equivalent vanishing.",
+      "hypotheses": "The minor must obey the offset, parity and intersection conditions. The bound applies to all eligible sequences on finite or infinite integer intervals.",
+      "nonvacuity": "The interval can be the whole integer line, where valid minors of every positive size exist. For m equal to zero the required size is two.",
+      "quantifiers": "For every m, admissible type, interval, sequence and coefficients, all half-diamond minors of size two to the m plus one must vanish.",
+      "scope_and_credit": "Beluhov conjectures a universal upper bound in Section 1, page 4. The paper separately proves the cases n equal to 3, 5 and 7 and reports higher-order experiments.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "271fd0b93095773f01730de8050b9d01c7129503d094fb045b87482f13004e57",
+  "repository": "lean4human/L4H-20261210-061513-F5DD-beluhov-2026-primitive-odd-rank-bound",
+  "reviewer_operation": "site-review-oRLX5vZQXTIFz4Ys_4KGEsR0wom2joeVj5UR9hy0Clw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the complete universal claim of Conjecture 2 and its definitions in Sections 1, 2 and 10. They address primitive odd type, interval and nonzero terms, fixed recurrence, offset geometry, product determinant, and rank bound. Every excerpt and Lean fragment occurs verbatim in the same frozen README.md and Target.lean. Deleting rows and columns preserves eligibility of a half-diamond minor, so vanishing at the first size required by the bound is equivalent to the rank assertion even when the index interval is infinite.",
+  "source_digest": "cbf5bbf16271abec32e4dce54cd6b0abfb70fc097891fa128513e0d73e963157",
+  "target_id": "proposition"
+}
