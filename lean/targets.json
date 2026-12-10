@@ -24,6 +24,30 @@
           "value": "该猜想推广了低阶 Somos 序列的半菱形秩上界，询问本原奇阶 Gale–Robinson 递推能否给出仅依赖阶数的秩上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Repeated type entries and zero coefficients are permitted. Seed-only intervals may have no recurrence window, and a short interval may have no half-diamond minor of the designated size.",
+        "correspondence": {
+          "conclusion": "The half-diamond rank is at most 2^m, expressed in Lean as vanishing of every half-diamond minor of size 2^m+1.",
+          "correspondence": "Convexity identifies valid windows and parity makes the intersection formulas exact over the integers. For the rank equivalence the allowed offset conditions survive deletion of rows and columns.",
+          "definitions": "The matrix is s × s with entries s(i)s(j). Half-diamond offsets are distinct within each list, share parity, and have uniform residues modulo four in at least one list.",
+          "hypotheses": "The triple has positive entries and aggregate gcd one. Its order is 2m+3. The sequence has nonzero complex terms on an integer interval containing the seed and obeys the recurrence with fixed complex coefficients.",
+          "reviewer": "site-review-oRLX5vZQXTIFz4Ys_4KGEsR0wom2joeVj5UR9hy0Clw",
+          "scope": "The target is the single-sequence conjecture over the complex numbers, for all primitive odd orders. Conjecture 3 concerns a separate invariant kernel and Conjecture 6 concerns generic twinned pairs.",
+          "source_statement": "Beluhov, Diamond Determinants and Somos Sequences, arXiv:2602.24239v2, Section 1, Conjecture 2, printed and PDF page 4, with notation from Sections 1, 2 and 10."
+        },
+        "dependencies": "The correspondence uses the paper’s definitions of interval, recurrence and half-diamond minor, integer congruences, and determinant expansion for monotonicity of vanishing.",
+        "domains": "Natural numbers for m and the three type entries, integer sets and offsets for the index data, and complex numbers for terms and coefficients. Square finite index sets define the determinants.",
+        "evidence": {
+          "audit_sha256": "6ad604209bc1445174db56367e97fb8a7c5a370e13aed650992ce930feb22fae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "271fd0b93095773f01730de8050b9d01c7129503d094fb045b87482f13004e57"
+        },
+        "nonvacuity": "For every m, choose type (1,1,2m+1), the full integer line, the constant sequence one and coefficients (1,0,0). Offsets d(u)=4u and e(v)=2v give admissible minors of the designated size.",
+        "preparer": "site-publication-848c45b942191179c1306a835557909b3033d32a",
+        "reviewer": "site-review-oRLX5vZQXTIFz4Ys_4KGEsR0wom2joeVj5UR9hy0Clw",
+        "source_sha256": "cbf5bbf16271abec32e4dce54cd6b0abfb70fc097891fa128513e0d73e963157",
+        "target_digest": "2c34942b2d67752054bb151e72277be66c993b267d7eec1de9bec482c4f4e6bb"
+      },
       "source": {
         "authors": [
           "Nikolai Beluhov"
@@ -34,7 +58,7 @@
         "revision": "848c45b942191179c1306a835557909b3033d32a",
         "sha256": "cbf5bbf16271abec32e4dce54cd6b0abfb70fc097891fa128513e0d73e963157"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2c34942b2d67752054bb151e72277be66c993b267d7eec1de9bec482c4f4e6bb"
     }
   }

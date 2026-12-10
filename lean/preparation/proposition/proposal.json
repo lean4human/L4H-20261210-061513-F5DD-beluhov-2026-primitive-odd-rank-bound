@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m$ be a nonnegative integer and let $(n_1,n_2,n_3)$ be a triple of positive integers with $\\gcd(n_1,n_2,n_3)=1$ and $n=n_1+n_2+n_3=2m+3$.",
+      "id": "primitive-odd-type",
+      "lean_fragment": "  ∀ (m n₁ n₂ n₃ : ℕ) (I : Set ℤ) (s : ℤ → ℂ) (a₁ a₂ a₃ : ℂ),\n    0 < n₁ → 0 < n₂ → 0 < n₃ →\n    n₁ + n₂ + n₃ = 2 * m + 3 →\n    Nat.gcd (Nat.gcd n₁ n₂) n₃ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s$ be a sequence of nonzero complex numbers indexed by a finite or infinite integer interval $I$ containing $\\{0,\\ldots,n-1\\}$.",
+      "id": "index-domain-and-nonzero",
+      "lean_fragment": "def BeluhovOddRank.IsIndexInterval (I : Set ℤ) (n : ℕ) : Prop :=\n  (∀ x y z : ℤ, x ∈ I → z ∈ I → x ≤ y → y ≤ z → y ∈ I) ∧\n    ∀ i : ℤ, 0 ≤ i → i < (n : ℤ) → i ∈ I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose there are fixed complex coefficients $a_1,a_2,a_3$ such that, whenever $i,i+n\\in I$,\n$$\ns_i s_{i+n}\n= a_1s_{i+n_1}s_{i+n_2+n_3}\n+ a_2s_{i+n_2}s_{i+n_3+n_1}\n+ a_3s_{i+n_3}s_{i+n_1+n_2}.\n$$",
+      "id": "gale-robinson-recurrence",
+      "lean_fragment": "def BeluhovOddRank.SatisfiesRecurrence\n    (I : Set ℤ) (s : ℤ → ℂ) (n₁ n₂ n₃ : ℕ) (a₁ a₂ a₃ : ℂ) : Prop :=\n  let n : ℤ := ((n₁ + n₂ + n₃ : ℕ) : ℤ)\n  ∀ i : ℤ, i ∈ I → i + n ∈ I →\n    s i * s (i + n) =\n      a₁ * s (i + (n₁ : ℤ)) * s (i + ((n₂ + n₃ : ℕ) : ℤ)) +\n      a₂ * s (i + (n₂ : ℤ)) * s (i + ((n₃ + n₁ : ℕ) : ℤ)) +\n      a₃ * s (i + (n₃ : ℤ)) * s (i + ((n₁ + n₂ : ℕ) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To form a $k\\times k$ half-diamond submatrix, choose diagonal offsets $d_1,\\ldots,d_k$ and anti-diagonal offsets $e_1,\\ldots,e_k$. The offsets are integers distinct within each list. The two lists have a common parity, and in at least one list all offsets are congruent modulo $4$. Require each intersection\n$$\n(x_{uv},y_{uv})=\\left(\\frac{d_u+e_v}{2},\\frac{e_v-d_u}{2}\\right)\n$$\nto belong to $I\\times I$.",
+      "id": "half-diamond-offsets",
+      "lean_fragment": "  ∀ d e : Fin size → ℤ,\n    Function.Injective d →\n    Function.Injective e →\n    (∀ u v, d u % 2 = e v % 2) →\n    ((∀ u v, d u % 4 = d v % 4) ∨ (∀ u v, e u % 4 = e v % 4)) →\n    (∀ u v, (d u + e v) / 2 ∈ I ∧ (e v - d u) / 2 ∈ I) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $M=s\\times s$, so $M_{i,j}=s_i s_j$. To form a $k\\times k$ half-diamond submatrix, choose diagonal offsets $d_1,\\ldots,d_k$ and anti-diagonal offsets $e_1,\\ldots,e_k$. The offsets are integers distinct within each list. The two lists have a common parity, and in at least one list all offsets are congruent modulo $4$. Require each intersection\n$$\n(x_{uv},y_{uv})=\\left(\\frac{d_u+e_v}{2},\\frac{e_v-d_u}{2}\\right)\n$$\nto belong to $I\\times I$. The associated half-diamond minor is $\\det\\bigl((M_{x_{uv},y_{uv}})_{1\\le u,v\\le k}\\bigr)$.",
+      "id": "product-matrix-and-minor",
+      "lean_fragment": "(Matrix.of (fun u v => s ((d u + e v) / 2) * s ((e v - d u) / 2))).det = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The half-diamond rank is the smallest nonnegative integer $r$ for which all half-diamond minors of size $(r+1)\\times(r+1)$ vanish.\n\nIs the half-diamond rank of $s\\times s$ at most $2^m$? Equivalently, must every half-diamond minor of size $(2^m+1)\\times(2^m+1)$ vanish?",
+      "id": "rank-bound",
+      "lean_fragment": "BeluhovOddRank.HalfDiamondMinorsVanish I s (2 ^ m + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-848c45b942191179c1306a835557909b3033d32a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement quantifies over complex sequences on arbitrary integer intervals with the seed included and expresses the rank bound by vanishing of all half-diamond minors at the threshold size.",
+      "credit": "Nikolai Beluhov proposed Conjecture 2 in Section 1, page 4 of arXiv:2602.24239v2. He proves the cases of orders 3, 5 and 7 and reports finite-field experiments for higher orders.",
+      "motivation": "Beluhov asks whether the order alone gives a uniform half-diamond rank bound for nonzero primitive odd-order Gale–Robinson sequences, extending the low-order Somos results.",
+      "statement": "Let $m$ be a nonnegative integer and let $(n_1,n_2,n_3)$ be a triple of positive integers with $\\gcd(n_1,n_2,n_3)=1$ and $n=n_1+n_2+n_3=2m+3$. Let $s$ be a sequence of nonzero complex numbers indexed by a finite or infinite integer interval $I$ containing $\\{0,\\ldots,n-1\\}$. Suppose there are fixed complex coefficients $a_1,a_2,a_3$ such that, whenever $i,i+n\\in I$,\n$$\ns_i s_{i+n}\n= a_1s_{i+n_1}s_{i+n_2+n_3}\n+ a_2s_{i+n_2}s_{i+n_3+n_1}\n+ a_3s_{i+n_3}s_{i+n_1+n_2}.\n$$\n\nWrite $M=s\\times s$, so $M_{i,j}=s_i s_j$. To form a $k\\times k$ half-diamond submatrix, choose diagonal offsets $d_1,\\ldots,d_k$ and anti-diagonal offsets $e_1,\\ldots,e_k$. The offsets are integers distinct within each list. The two lists have a common parity, and in at least one list all offsets are congruent modulo $4$. Require each intersection\n$$\n(x_{uv},y_{uv})=\\left(\\frac{d_u+e_v}{2},\\frac{e_v-d_u}{2}\\right)\n$$\nto belong to $I\\times I$. The associated half-diamond minor is $\\det\\bigl((M_{x_{uv},y_{uv}})_{1\\le u,v\\le k}\\bigr)$. The half-diamond rank is the smallest nonnegative integer $r$ for which all half-diamond minors of size $(r+1)\\times(r+1)$ vanish.\n\nIs the half-diamond rank of $s\\times s$ at most $2^m$? Equivalently, must every half-diamond minor of size $(2^m+1)\\times(2^m+1)$ vanish?",
+      "title": "Beluhov’s Conjecture 2 on the half-diamond rank of primitive odd-order Gale–Robinson sequences"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留任意含种子的整数区间、非零复数序列和固定系数，用指定大小的全部半菱形子式为零表达秩上界。",
+      "credit": "Nikolai Beluhov 在 arXiv:2602.24239v2 第 1 节第 4 页提出猜想 2。他证明了 3、5、7 阶的情形，并报告了更高阶的有限域实验。",
+      "motivation": "Beluhov 从低阶 Somos 序列的半菱形秩结果出发，询问仅凭本原奇阶 Gale–Robinson 递推的阶数，能否给出对所有非零项序列有效的秩上界。",
+      "statement": "设 $m$ 为非负整数，$(n_1,n_2,n_3)$ 为正整数三元组，满足 $\\gcd(n_1,n_2,n_3)=1$，且 $n=n_1+n_2+n_3=2m+3$。设 $s$ 是取值为非零复数的序列，指标集为包含 $\\{0,\\ldots,n-1\\}$ 的有限或无限整数区间 $I$。假设存在固定的复系数 $a_1,a_2,a_3$，使得每当 $i,i+n\\in I$ 时，\n$$\ns_i s_{i+n}\n= a_1s_{i+n_1}s_{i+n_2+n_3}\n+ a_2s_{i+n_2}s_{i+n_3+n_1}\n+ a_3s_{i+n_3}s_{i+n_1+n_2}.\n$$\n\n记 $M=s\\times s$，即 $M_{i,j}=s_i s_j$。要取一个 $k\\times k$ 的半菱形子矩阵，选取对角线偏移量 $d_1,\\ldots,d_k$ 和反对角线偏移量 $e_1,\\ldots,e_k$。偏移量均为整数，每组内部两两不同。两组偏移量全都具有相同的奇偶性，且至少一组内的偏移量模 $4$ 全部同余。要求每个交点\n$$\n(x_{uv},y_{uv})=\\left(\\frac{d_u+e_v}{2},\\frac{e_v-d_u}{2}\\right)\n$$\n都属于 $I\\times I$。相应的半菱形子式为 $\\det\\bigl((M_{x_{uv},y_{uv}})_{1\\le u,v\\le k}\\bigr)$。半菱形秩是使所有 $(r+1)\\times(r+1)$ 半菱形子式都为零的最小非负整数 $r$。\n\n$s\\times s$ 的半菱形秩是否至多为 $2^m$？等价地，是否每个 $(2^m+1)\\times(2^m+1)$ 半菱形子式都为零？",
+      "title": "Beluhov 关于本原奇阶 Gale–Robinson 序列半菱形秩的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061513-F5DD-beluhov-2026-primitive-odd-rank-bound",
+  "review_scope": {
+    "boundary_cases": "Repeated type entries and zero coefficients are permitted. Seed-only intervals may have no recurrence window, and a short interval may have no half-diamond minor of the designated size.",
+    "correspondence": {
+      "conclusion": "The half-diamond rank is at most 2^m, expressed in Lean as vanishing of every half-diamond minor of size 2^m+1.",
+      "correspondence": "Convexity identifies valid windows and parity makes the intersection formulas exact over the integers. For the rank equivalence the allowed offset conditions survive deletion of rows and columns.",
+      "definitions": "The matrix is s × s with entries s(i)s(j). Half-diamond offsets are distinct within each list, share parity, and have uniform residues modulo four in at least one list.",
+      "hypotheses": "The triple has positive entries and aggregate gcd one. Its order is 2m+3. The sequence has nonzero complex terms on an integer interval containing the seed and obeys the recurrence with fixed complex coefficients.",
+      "reviewer": "site-review-oRLX5vZQXTIFz4Ys_4KGEsR0wom2joeVj5UR9hy0Clw",
+      "scope": "The target is the single-sequence conjecture over the complex numbers, for all primitive odd orders. Conjecture 3 concerns a separate invariant kernel and Conjecture 6 concerns generic twinned pairs.",
+      "source_statement": "Beluhov, Diamond Determinants and Somos Sequences, arXiv:2602.24239v2, Section 1, Conjecture 2, printed and PDF page 4, with notation from Sections 1, 2 and 10."
+    },
+    "dependencies": "The correspondence uses the paper’s definitions of interval, recurrence and half-diamond minor, integer congruences, and determinant expansion for monotonicity of vanishing.",
+    "domains": "Natural numbers for m and the three type entries, integer sets and offsets for the index data, and complex numbers for terms and coefficients. Square finite index sets define the determinants.",
+    "nonvacuity": "For every m, choose type (1,1,2m+1), the full integer line, the constant sequence one and coefficients (1,0,0). Offsets d(u)=4u and e(v)=2v give admissible minors of the designated size.",
+    "preparer": "site-publication-848c45b942191179c1306a835557909b3033d32a",
+    "reviewer": "site-review-oRLX5vZQXTIFz4Ys_4KGEsR0wom2joeVj5UR9hy0Clw",
+    "source_sha256": "cbf5bbf16271abec32e4dce54cd6b0abfb70fc097891fa128513e0d73e963157",
+    "target_digest": "2c34942b2d67752054bb151e72277be66c993b267d7eec1de9bec482c4f4e6bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikolai Beluhov"
+    ],
+    "locator": "arXiv:2602.24239v2, §1, Conjecture 2, printed and PDF p. 4.",
+    "path": "README.md",
+    "prior_credit": "Beluhov establishes the cases $n=3,5,7$ by Theorems 8, 11 and 3, respectively, taking the sequences equal in Theorem 8. Beluhov reports finite-field experiments supporting the bound for every proper type of odd order $9\\le n\\le25$.",
+    "revision": "848c45b942191179c1306a835557909b3033d32a",
+    "sha256": "cbf5bbf16271abec32e4dce54cd6b0abfb70fc097891fa128513e0d73e963157"
+  },
+  "source_digest": "cbf5bbf16271abec32e4dce54cd6b0abfb70fc097891fa128513e0d73e963157",
+  "sources": {
+    "README.md": {
+      "sha256": "cbf5bbf16271abec32e4dce54cd6b0abfb70fc097891fa128513e0d73e963157"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-- An integer interval containing the seed indices. -/\ndef BeluhovOddRank.IsIndexInterval (I : Set ℤ) (n : ℕ) : Prop :=\n  (∀ x y z : ℤ, x ∈ I → z ∈ I → x ≤ y → y ≤ z → y ∈ I) ∧\n    ∀ i : ℤ, 0 ≤ i → i < (n : ℤ) → i ∈ I\n\n/-- The recurrence on windows contained in the index interval. -/\ndef BeluhovOddRank.SatisfiesRecurrence\n    (I : Set ℤ) (s : ℤ → ℂ) (n₁ n₂ n₃ : ℕ) (a₁ a₂ a₃ : ℂ) : Prop :=\n  let n : ℤ := ((n₁ + n₂ + n₃ : ℕ) : ℤ)\n  ∀ i : ℤ, i ∈ I → i + n ∈ I →\n    s i * s (i + n) =\n      a₁ * s (i + (n₁ : ℤ)) * s (i + ((n₂ + n₃ : ℕ) : ℤ)) +\n      a₂ * s (i + (n₂ : ℤ)) * s (i + ((n₃ + n₁ : ℕ) : ℤ)) +\n      a₃ * s (i + (n₃ : ℤ)) * s (i + ((n₁ + n₂ : ℕ) : ℤ))\n\n/-- Vanishing of every half-diamond minor of the given size in the matrix of products. -/\ndef BeluhovOddRank.HalfDiamondMinorsVanish (I : Set ℤ) (s : ℤ → ℂ) (size : ℕ) : Prop :=\n  ∀ d e : Fin size → ℤ,\n    Function.Injective d →\n    Function.Injective e →\n    (∀ u v, d u % 2 = e v % 2) →\n    ((∀ u v, d u % 4 = d v % 4) ∨ (∀ u v, e u % 4 = e v % 4)) →\n    (∀ u v, (d u + e v) / 2 ∈ I ∧ (e v - d u) / 2 ∈ I) →\n    (Matrix.of (fun u v => s ((d u + e v) / 2) * s ((e v - d u) / 2))).det = 0\n\n/-- Beluhov's Conjecture 2 for complex Gale–Robinson sequences. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n₁ n₂ n₃ : ℕ) (I : Set ℤ) (s : ℤ → ℂ) (a₁ a₂ a₃ : ℂ),\n    0 < n₁ → 0 < n₂ → 0 < n₃ →\n    n₁ + n₂ + n₃ = 2 * m + 3 →\n    Nat.gcd (Nat.gcd n₁ n₂) n₃ = 1 →\n    BeluhovOddRank.IsIndexInterval I (n₁ + n₂ + n₃) →\n    (∀ i ∈ I, s i ≠ 0) →\n    BeluhovOddRank.SatisfiesRecurrence I s n₁ n₂ n₃ a₁ a₂ a₃ →\n    BeluhovOddRank.HalfDiamondMinorsVanish I s (2 ^ m + 1)\n",
+    "state": "preparing",
+    "target_digest": "2c34942b2d67752054bb151e72277be66c993b267d7eec1de9bec482c4f4e6bb"
+  },
+  "target_id": "proposition"
+}
